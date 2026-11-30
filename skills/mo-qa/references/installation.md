@@ -26,5 +26,6 @@ qa skills -y --target claude-code
 qa skills -y --target codex
 ```
 
-Run `qa login` for a standalone install or `npx -y qa login` for an npm install
-before the first Mo session.
+Run `qa login` for a standalone install. For an npm install, use the documented
+launcher selected for this environment followed by `login`. On Windows Server
+2016, use `npx.cmd --yes @momentic/qa-node login`.

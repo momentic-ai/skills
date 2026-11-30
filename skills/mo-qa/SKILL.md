@@ -13,7 +13,7 @@ If sign-in is needed and no environment key overrides saved login, run
 `qa login` and have the user complete browser sign-in. Reuse a confirmed account
 without signing in again. For repository tests, use `momentic-test` or
 `momentic-maintain`.
-If the agent's shell cannot find `qa`, replace the leading `qa` in commands in this skill and its references with `npx -y qa`; when `qa` is on `PATH`, use the examples as written.
+Use the exact documented launcher selected for this environment for every command in this skill and its references. If `qa` is unavailable, follow https://momentic.ai/docs/mo/cli (Windows Server 2016: `npx.cmd --yes @momentic/qa-node`, not `npx -y qa`); keep that launcher for later commands.
 Stop only a tunnel process you started or resumed solely for this run, after its last session, with `qa tunnel stop "$tunnel_id"`. Ask the user to stop a process they started or resumed solely for this run. Leave tunnels already running or needed by other work alone.
 
 ## Workflow at a glance

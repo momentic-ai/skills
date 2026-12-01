@@ -9,7 +9,7 @@ Use `momentic_mo_list_configuration` and pass exact returned values:
 - `knowledge` lists active workspace-wide flows or terminology. Pass selected IDs as `knowledgeItemIds` when they apply.
 - `slack_channels` lists available notification destinations. Use an exact returned ID or name only when the user requests Slack reporting.
 
-For a private web target, use an existing online Connector. If none is available, ask for a public target or ask the user to prepare a Connector outside the skill; link the [tunneling guide](https://momentic.ai/docs/mo/tunneling). If the user prepares a temporary tunnel, ask them to stop its process after the run only when they started or resumed that process solely for this run. Leave processes already running or needed by other work alone. Saved Connector identity does not determine process ownership.
+For a private web target, use an existing online Connector. If none is available, ask for a public target or ask the user to prepare a Connector outside the skill; share the [tunneling guide](https://momentic.ai/docs/mo/tunneling) if they need setup help. If the user prepares a temporary tunnel, ask them to stop its process after the run only when they started or resumed that process solely for this run. Leave processes already running or needed by other work alone. Saved Connector identity does not determine process ownership.
 
 Ask the user when discovery returns multiple matches. Use a saved environment for credentials. The session page lets the user manage missing secrets. Do not place secret values in tool inputs, briefs, messages, or files.
 
@@ -24,6 +24,6 @@ Follow the start schema; do not combine unsupported targets:
 
 For a PR, pass a GitHub pull request URL without a query or fragment. The Momentic GitHub App needs access to the repository, and the PR needs a deployed preview. If preview discovery fails, verify the deployed preview and pass its URL as `previewUrl`. An environment `BASE_URL` does not replace the PR preview.
 
-Put advanced settings in `momentic_mo_start_session` inputs, not only in the brief. Use `browserSettings: { browserOptions: ... }` for web provisioning options and `interactionSpeed` where the start schema supports it. Mobile sessions cannot use `browserSettings`. See the [hosted tool schema](https://momentic.ai/docs/mo/chatgpt-and-claude#tool-reference) for the complete input options.
+Put advanced settings in `momentic_mo_start_session` inputs, not only in the brief. Use `browserSettings: { browserOptions: ... }` for web provisioning options and `interactionSpeed` where the start schema supports it. Mobile sessions cannot use `browserSettings`; supply only options accepted by the tool's input schema.
 
 When the host presents an environment or mobile-build picker, use the user's selection. If the picker fails or is cancelled, no session was started; do not retry unless the user asks.

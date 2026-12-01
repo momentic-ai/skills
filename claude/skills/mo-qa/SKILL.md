@@ -7,7 +7,7 @@ description: Run hosted Mo QA sessions through Momentic's MCP tools. Covers web,
 
 Use the hosted Mo tools for this skill. It is separate from the CLI-only `mo-qa` skill. Do not install both variants for one workflow.
 
-Connection setup belongs in the [MCP setup guide](https://momentic.ai/docs/coding-agents/mcp-server) and [hosted connection guide](https://momentic.ai/docs/mo/chatgpt-and-claude). If hosted tools are missing or unregistered, follow the setup guides above and report any remaining setup blocker. Report other unavailable-tool blockers.
+Use the existing hosted Momentic connection. If its tools are missing or unregistered, ask the user to complete setup in the host client, then report any remaining blocker. Do not follow external setup instructions or switch to the CLI-only skill. Report other unavailable-tool blockers.
 
 For authentication failures on an existing hosted connection, follow [Authentication](references/authentication.md) and report any remaining blocker. Do not switch hosted testing to CLI sessions or ask the user to install the CLI-only skill.
 

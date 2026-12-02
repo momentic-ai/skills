@@ -288,6 +288,7 @@ choices, see [Mo install paths](#mo-install-paths).
 | Mo bug bash in a coding agent              | CLI-first Mo skill; see [Mo install paths](#mo-install-paths)                                      |
 | Localhost or private-target QA             | `qa` CLI tunnel, or an existing Connector for hosted sessions                                      |
 | Mobile bug bash through the CLI            | `mo-qa` and the `qa` CLI                                                                           |
+| Full-desktop Mac QA across apps            | Select **Mac** in Mo when offered; see the [CLI](skills/mo-qa/references/platforms.md) and [hosted](claude/skills/mo-qa/references/platforms.md) guides for entrypoint limits |
 | Mobile app build upload or download        | `qa assets` with the [mobile build docs](https://momentic.ai/docs/mo/cli#manage-mobile-app-builds) |
 | Write or maintain repository browser tests | `momentic-test` and the local `momentic` MCP                                                       |
 | Write or maintain repository mobile tests  | `momentic-test` and the local `momentic-mobile` MCP                                                |

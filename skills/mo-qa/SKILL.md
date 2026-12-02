@@ -1,11 +1,12 @@
 ---
 name: mo-qa
-description: Run Mo web, Android, and iOS QA sessions with the qa CLI. Covers saved environments, mobile builds, private targets, reports, replies, triage, and retests.
+description: Run Mo web, Android, and iOS QA sessions with the qa CLI; route full-desktop macOS requests to Mo's Mac selector when available. Covers saved environments, mobile builds, private targets, reports, replies, triage, and retests.
 ---
 
 # Run QA with Mo
 
-Use the `qa` CLI for Mo sessions. Before a user's first session, run
+Use the `qa` CLI for web and mobile Mo sessions in this skill. Before a user's
+first CLI session, run
 `qa whoami` to confirm the CLI is signed in to their Momentic account. If it
 reports another account or fails, follow
 [Authentication](references/authentication.md) to correct the credentials.
@@ -16,8 +17,8 @@ without signing in again. For repository tests, use `momentic-test` or
 Use the exact documented launcher selected for this environment for every command in this skill and its references. If `qa` is unavailable, follow https://momentic.ai/docs/mo/cli (Windows Server 2016: `npx.cmd --yes @momentic/qa-node`, not `npx -y qa`); keep that launcher for later commands.
 Stop only a tunnel process you started or resumed solely for this run, after its last session, with `qa tunnel stop "$tunnel_id"`. Ask the user to stop a process they started or resumed solely for this run. Leave tunnels already running or needed by other work alone.
 
-Read [Target and host guidance](references/platforms.md) before choosing a web
-or mobile session.
+Read [Target and host guidance](references/platforms.md) before choosing a
+target.
 
 ## Workflow at a glance
 

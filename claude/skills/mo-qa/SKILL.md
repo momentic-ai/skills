@@ -1,6 +1,6 @@
 ---
 name: mo-qa
-description: Run hosted Mo QA sessions for web, Android, and iOS apps through Momentic's MCP tools. Covers mobile builds, GitHub PRs, private Connectors, reports, findings, and retests.
+description: Run hosted Mo QA sessions for web, Android, and iOS through MCP; route full-desktop macOS requests to Mo's Mac selector when available. Covers mobile builds, GitHub PRs, private Connectors, reports, findings, and retests.
 ---
 
 # Run QA with Mo
@@ -12,7 +12,7 @@ Use the existing hosted Momentic connection. If its tools are missing or unregis
 For authentication failures on an existing hosted connection, follow [Authentication](references/authentication.md) and report any remaining blocker. Do not switch hosted testing to CLI sessions or ask the user to install the CLI-only skill.
 
 Do not start, message, or stop a session for an explicit read-only request. Before starting, confirm the target, scope, access, exclusions, allowed data, and effort. Never choose effort for the user. Read [Brief](references/brief.md) and [Configuration](references/configuration.md).
-Read [Target guidance](references/platforms.md) before choosing a hosted app target.
+Read [Target guidance](references/platforms.md) before choosing a hosted target.
 
 1. Discover saved environments, Connectors, knowledge, Slack channels, or mobile builds with `momentic_mo_list_configuration`. Use the exact returned names and IDs.
 2. Start with `momentic_mo_start_session` and the user's explicit effort. Share the returned `webUrl` promptly. Follow [Configuration](references/configuration.md) for target constraints and [Session lifecycle](references/session-lifecycle.md) for uncertain starts.

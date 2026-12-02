@@ -188,6 +188,9 @@ servers use a saved CLI login or `MOMENTIC_API_KEY`; reuse existing local
 credentials, or authenticate those tools if none are configured. The `qa mcp`
 bridge needs a saved CLI login in its runtime; see [CLI bridge](#cli-bridge).
 
+For Momentic CLI target selection and local runner requirements, see
+[test targets and hosts](skills/momentic-test/references/platforms.md).
+
 ### Browser tests
 
 1. Install `momentic` in your project and initialize it with
@@ -224,6 +227,9 @@ bridge needs a saved CLI login in its runtime; see [CLI bridge](#cli-bridge).
 For package and connection choices, see [Mo install paths](#mo-install-paths).
 See the [MCP setup guide](https://momentic.ai/docs/coding-agents/mcp-server) for
 server setup.
+
+For target and host distinctions, see the [CLI Mo guide](skills/mo-qa/references/platforms.md)
+or the [hosted Mo guide](claude/skills/mo-qa/references/platforms.md).
 
 For a hosted session, call `momentic_mo_list_sessions` through the configured
 hosted MCP connection to check it without starting paid work. Hosted private web

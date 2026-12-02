@@ -6,6 +6,8 @@ description: Create, run, and maintain Momentic browser, Android, and iOS tests 
 # Write Momentic tests
 
 1. Identify the target app from `momentic.config.yaml`, existing tests and modules, and dependencies.
+   Read [Target and host guidance](references/platforms.md) when local runner
+   setup depends on the host OS.
    For `momentic/mobile-test` or `momentic/mobile-module` (including `/v2`), Android/iOS apps,
    or a `momentic-mobile` dependency, use `npx momentic-mobile` and local MCP
    server `momentic-mobile`. For `momentic/test` or `momentic/module` (including `/v2`),

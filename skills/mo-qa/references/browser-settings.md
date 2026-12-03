@@ -13,11 +13,9 @@ before that first use when they must affect the initial page. Launch-time
 provisioning is limited to `qa start` options that explicitly support the
 setting. Do not assume a brief-only override is active at launch.
 
-The CLI exposes `--size`, `--webgl`, and `--interaction-speed` for browser
-sessions. Use `--size large` for CPU-intensive apps. Use `--webgl` for apps that
-render 3D graphics; it selects the large size and uses CPU rendering. Use
-`--interaction-speed human` when the test needs slower interactions. Don't
-combine `--size` or `--webgl` with `--platform`. See the
+The CLI exposes `--size` and `--interaction-speed` for browser sessions. Use
+`--size large` for CPU-intensive apps. Use `--interaction-speed human` when the
+test needs slower interactions. Don't combine `--size` with `--platform`. See the
 [`qa start` reference](https://momentic.ai/docs/cli-reference/mo/commands/start)
 for the supported CLI options.
 

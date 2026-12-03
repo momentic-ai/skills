@@ -12,8 +12,8 @@ Use `--remote-browser-region westus3` for hosted browsers. Add
 Read [Authoring](authoring.md) when choosing steps or editing YAML.
 Read [Troubleshooting](troubleshooting.md) when a failure blocks validation.
 
-For approved side effects, save without previewing, then run the saved test
-once with `npx momentic run <test-path> --retries 0`.
+For approved side effects, save without previewing, then run the saved step
+once with `momentic_run_step` and continue in the same session.
 
 Except for approved side effects, preview adjacent steps with
 `momentic_preview_steps`; use `momentic_preview_step` for an uncertain

@@ -13,8 +13,8 @@ Read [Troubleshooting](troubleshooting.md) when a failure blocks validation.
 Use the test's configured device and app. Confirm any requested local-device
 override before applying it.
 
-For approved side effects, save without previewing, then run the saved test
-once. Set `retries: 0` in v2 tests or `settings.retries: 0` in v1 tests.
+For approved side effects, save without previewing, then run the saved step
+once with `momentic_run_step` and continue in the same session.
 
 Except for approved side effects, preview each step with
 `momentic_preview_step` and wait for completion before the next step.

@@ -27,6 +27,10 @@ Agent verdicts are `verified`, `issues_found`, or `blocked`. An idle session or
 empty findings list alone doesn't establish passing QA. Check coverage and
 blockers.
 Exports don't include raw sub-agent transcripts.
+If the export fails with `MO_OUTPUT_UNWRITABLE`, the session is unchanged but
+the output directory may hold an incomplete export. Rerun into a new writable
+`--output` directory, outside Windows protected folders such as Documents if
+Controlled Folder Access may be on.
 
 ## Triage findings
 

@@ -8,9 +8,16 @@ Read the [Android](https://momentic.ai/docs/platforms/android/app-setup) or
 [iOS](https://momentic.ai/docs/platforms/ios/app-setup) setup guide when
 dependencies are missing.
 
-Remote Android needs adb and `ANDROID_HOME`; local Android also needs Java
-and Android Studio. Local iOS needs macOS and Xcode; remote iOS needs a
-simulator build, not local Xcode.
+Remote and local Android runs need Android SDK platform-tools (`adb`) and
+`ANDROID_HOME` or `ANDROID_SDK_ROOT`. Remote runs do not need Java, Android
+Studio, or a local emulator image. Local Android Virtual Devices also need
+`ANDROID_HOME` or the `emulator` binary on `PATH` for AVD discovery;
+`ANDROID_SDK_ROOT` alone is insufficient for local discovery. They also need
+JDK 24 or later and Android Studio.
+
+Local iOS simulators need macOS, Xcode, Xcode Command Line Tools, simulator
+components for the target iOS version, and `idb`. Remote iOS runs need a
+simulator `.app` build, not local Xcode.
 
 Keep the test's configured provider. When choosing one, default to remote;
 use a local emulator or simulator only when requested. `momentic_session_start`

@@ -12,6 +12,9 @@ description: Create, run, and maintain Momentic browser, Android, and iOS tests 
    browser apps, or a `momentic` dependency, use `npx momentic` and local MCP
    server `momentic`. In a mixed repo, follow the target test, module, or app; ask if unclear.
    Use that product's CLI and local MCP tools, not the other product's.
+   Before the first CLI call, follow [CLI updates](references/cli-updates.md) for
+   this product and use its confirmed launcher and version for all commands.
+   Read [test target guidance](references/platforms.md) for platform setup.
    Read, list, and search product-specific references
    only inside its `references/products/web/` or `references/products/mobile/`
    directory. Read shared references when the active skill calls for them, including

@@ -1,10 +1,20 @@
 # Install or update the Mo CLI
 
-Run `qa version`. Update a standalone installation with `qa upgrade`, or
-an npm installation with `npm install -g qa@latest`.
+Run `qa version` with the selected launcher before each Mo CLI task. It prints
+the installed version and checks for updates. If a newer version is available,
+recommend upgrading and ask for approval before changing a project pin or
+lockfile.
+For an approved update, use `qa upgrade` for a standalone install,
+`npm install -g qa@latest` for a global npm install, or the project's package
+manager for a project-local dependency. Rerun `qa version` with the same
+launcher, then use the confirmed version for the task. If the user declines,
+use the current version. If `qa` is missing, offer the latest supported
+installer and ask before installing; do not silently launch an unversioned
+`npx` package.
 
-If only the older `mo` command exists, run `mo upgrade` and check `qa version`.
-If `qa` is still missing, run the installer:
+If only the older `mo` command exists, ask before running `mo upgrade`, then
+check `qa version`. If `qa` is still missing, ask before installing the latest
+release:
 
 ```bash
 curl -fsSL https://cli.momentic.ai/qa | sh

@@ -1,25 +1,25 @@
 ---
 name: mo-qa
-description: Run Mo web and mobile QA sessions with the qa CLI. Covers saved environments, mobile builds, private targets, reports, replies, triage, and retests.
+description: Run Mo web and Android/iOS mobile QA with the qa CLI, plus full-desktop Mac sessions when available through CLI or composer. Covers saved environments, mobile builds, private targets, reports, replies, triage, and retests.
 ---
 
 # Run QA with Mo
 
-Use the `qa` CLI for Mo sessions. Before a user's first session, run
-`qa whoami` to confirm the CLI is signed in to their Momentic account. If it
-reports another account or fails, follow
-[Authentication](references/authentication.md) to correct the credentials.
-If sign-in is needed and no environment key overrides saved login, run
-`qa login` and have the user complete browser sign-in. Reuse a confirmed account
-without signing in again. For repository tests, use `momentic-test` or
-`momentic-maintain`.
-Use the exact documented launcher selected for this environment for every command in this skill and its references. If `qa` is unavailable, follow https://momentic.ai/docs/mo/cli (Windows Server 2016: `npx.cmd --yes @momentic/qa-node`, not `npx -y qa`); keep that launcher for later commands.
+For `qa` sessions, web, Android, iOS, and Mac are remote targets; the CLI host
+OS is separate from the target. Check [Installation](references/installation.md)
+for updates before each CLI task; ask before upgrading. Use `qa` for web/mobile.
+For Mac, use the CLI when its build, server, and workspace support it, or choose
+**Mac** in Mo's composer. Composer-only work stays in Mo and needs no CLI setup.
+Before a user's first CLI session, run `qa whoami`. If it reports another account or fails, follow [Authentication](references/authentication.md).
+If sign-in is needed and no environment key overrides saved login, run `qa login` and have the user complete browser sign-in.
+Reuse a confirmed account without signing in again. For repository tests, use `momentic-test` or `momentic-maintain`.
+For tasks that need the `qa` CLI, use its documented launcher for every command in this skill and its references. If `qa` is unavailable for such a task, follow https://momentic.ai/docs/mo/cli (Windows Server 2016: `npx.cmd --yes @momentic/qa-node`, not `npx -y qa`); keep using that launcher.
 Stop only a tunnel process you started or resumed solely for this run, after its last session, with `qa tunnel stop "$tunnel_id"`. Ask the user to stop a process they started or resumed solely for this run. Leave tunnels already running or needed by other work alone.
 
 ## Workflow at a glance
 
-1. Prepare the brief. If effort is unset, ask the user to choose a level and wait. Read [Brief](references/brief.md) and [Tunneling](references/tunneling.md).
-2. For mobile, follow [Mobile bug bash](references/mobile-bug-bash.md). For web, run:
+1. Prepare the brief. If effort is unset, ask the user to choose a level and wait; for Mac, offer up to `high`, not `max`. Read [Brief](references/brief.md) and [Tunneling](references/tunneling.md).
+2. For mobile, follow [Mobile bug bash](references/mobile-bug-bash.md). For Mac CLI starts, follow [Mac CLI start](references/platforms.md#start-a-mac-cli-session) and use its returned `session_id` for steps 3-5. Follow composer-started Mac sessions in Mo and skip steps 3-5. For web, run:
 
    ```bash
    session_json=$(qa start "$brief" --effort "$effort")
@@ -27,8 +27,8 @@ Stop only a tunnel process you started or resumed solely for this run, after its
    web_url=$(jq -r .webUrl <<<"$session_json")
    ```
 
-   For a private target, add `--tunnel "$tunnel_id"` using the selected tunnel
-   ID from [Tunneling](references/tunneling.md).
+   For private targets, follow [Tunneling](references/tunneling.md). Mac CLI
+   tunnel support is described in [Mac CLI start](references/platforms.md#start-a-mac-cli-session).
 
 3. [Follow the session](#follow-the-session) with:
 
@@ -44,6 +44,8 @@ For read-only requests, inspect without starting, messaging, or stopping work. R
 ## Prepare the brief
 
 Include the target app/build or URL, goal, requirements, test account label, allowed data, prohibited actions, and coverage exclusions. Preserve requested steps. Ask about missing scope, access, or permission that would change the run. Keep passwords out of the brief.
+
+Read [Target guidance](references/platforms.md) before choosing a target.
 
 Read [Installation](references/installation.md) when `qa version` fails, [Authentication](references/authentication.md) for credentials, [Source context](references/source-context.md) for PRs or local changes, [Browser settings](references/browser-settings.md) for browser options, and [Mobile builds](references/mobile-builds.md) to manage app builds with `qa assets`.
 

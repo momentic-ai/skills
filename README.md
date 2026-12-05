@@ -188,6 +188,9 @@ servers use a saved CLI login or `MOMENTIC_API_KEY`; reuse existing local
 credentials, or authenticate those tools if none are configured. The `qa mcp`
 bridge needs a saved CLI login in its runtime; see [CLI bridge](#cli-bridge).
 
+For Momentic web, iOS, and Android test targets and setup, see
+[test target guidance](skills/momentic-test/references/platforms.md).
+
 ### Browser tests
 
 1. Install `momentic` in your project and initialize it with
@@ -282,10 +285,14 @@ choices, see [Mo install paths](#mo-install-paths).
 | Mo bug bash in a coding agent              | CLI-first Mo skill; see [Mo install paths](#mo-install-paths)                                      |
 | Localhost or private-target QA             | `qa` CLI tunnel, or an existing Connector for hosted sessions                                      |
 | Mobile bug bash through the CLI            | `mo-qa` and the `qa` CLI                                                                           |
+| Full-desktop Mac QA across apps            | Choose **Mac** in Mo when offered; see [CLI][mo-cli-skill] or [hosted][mo-hosted-skill] skills     |
 | Mobile app build upload or download        | `qa assets` with the [mobile build docs](https://momentic.ai/docs/mo/cli#manage-mobile-app-builds) |
 | Write or maintain repository browser tests | `momentic-test` and the local `momentic` MCP                                                       |
 | Write or maintain repository mobile tests  | `momentic-test` and the local `momentic-mobile` MCP                                                |
 | ChatGPT or Claude.ai                       | The hosted connector at `https://mcp.momentic.ai`                                                  |
+
+[mo-cli-skill]: skills/mo-qa/SKILL.md
+[mo-hosted-skill]: claude/skills/mo-qa/SKILL.md
 
 See the
 [local MCP server guide](https://momentic.ai/docs/coding-agents/mcp-server) for

@@ -1,8 +1,11 @@
 # Momentic for Claude
 
 Bug bash web and mobile apps and review findings with the bundled `mo-qa` skill.
-The plugin connects to the hosted MCP server at https://mcp.momentic.ai using
-Momentic OAuth. You need a Momentic account to sign in.
+For full-desktop macOS QA across apps, select **Mac** in Mo when the workspace
+offers it. The hosted MCP start tool does not expose that target. See
+[target guidance](skills/mo-qa/references/platforms.md). The plugin connects to
+the hosted MCP server at https://mcp.momentic.ai using Momentic OAuth. You need
+a Momentic account to sign in.
 
 The plugin sends your prompts, targets, and briefs to Momentic's hosted MCP
 server for QA. Finding statuses can be recorded during evidence-supported

@@ -1,9 +1,14 @@
 ---
 name: mo-qa
-description: Run hosted Mo QA sessions through Momentic's MCP tools. Covers web, mobile builds, GitHub PRs, private Connectors, reports, findings, and retests.
+description: Run hosted Mo QA sessions for web, Android/iOS mobile, and GitHub PRs through Momentic's MCP tools; route full-desktop macOS requests to Mo's Mac selector when offered. Covers private Connectors, reports, findings, and retests.
 ---
 
 # Run QA with Mo
+
+Route the request first: for a Mac-only full-desktop session, choose **Mac** in
+Mo's composer when offered and skip hosted MCP setup. For web/mobile/PR sessions
+or other work that needs hosted tools, continue below.
+Read [Target guidance](references/platforms.md) before choosing a hosted target.
 
 Use the hosted Mo tools for this skill. It is separate from the CLI-only `mo-qa` skill. Do not install both variants for one workflow.
 

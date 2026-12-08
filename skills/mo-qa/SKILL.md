@@ -38,6 +38,7 @@ Stop only a tunnel process you started or resumed solely for this run, after its
 
 4. For `needs_you`, use `qa send "$session_id" --wait 45s "<answer>"`. Pass any provided ID with `--question-id`.
 5. At `ready`, export `qa report "$session_id" --output <dir>` and inspect the report, including verdicts, plus the full transcript from `qa read "$session_id" --from start --json` before judging coverage. If they show an authorized, unblocked gap or a tester-only verdict needing Mo follow-up, use `qa send "$session_id" "<remaining in-scope work>"` and follow the session until `ready`; then refresh and read the report and transcript. Unless the user wants more testing, run `qa stop "$session_id" --subagents` even if the final report export fails.
+6. To fix or verify findings, including ones from a Mo PR comment or status check, you must read and follow [Repair loop](references/remediation-loop.md) for web targets or [Mobile bug bash](references/mobile-bug-bash.md#finish-and-recheck) for app builds, and triage each finding with `qa bugs`.
 
 For read-only requests, inspect without starting, messaging, or stopping work. Report the actual stop result, including when the session was already idle.
 
@@ -65,4 +66,4 @@ Relay new findings and status changes as they arrive. Answer user questions from
 
 ## Finish
 
-Base the coverage summary on the latest report and full transcript, including tester verdicts. Report remaining gaps, findings, the session link, and export directory. Read [Reports](references/reports.md) for evidence and triage. For fixes, use [Mobile bug bash](references/mobile-bug-bash.md#finish-and-recheck) for app builds or [Repair loop](references/remediation-loop.md) for web targets. Keep the target and shared data unchanged until testing and reproductions finish.
+Base the coverage summary on the latest report and full transcript, including tester verdicts. Report remaining gaps, findings, the session link, and export directory. Read [Reports](references/reports.md) for evidence and triage. For fixes, you must read and follow [Mobile bug bash](references/mobile-bug-bash.md#finish-and-recheck) for app builds or [Repair loop](references/remediation-loop.md) for web targets. Keep the target and shared data unchanged until testing and reproductions finish.

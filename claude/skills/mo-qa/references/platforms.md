@@ -1,12 +1,12 @@
 # Hosted Mo targets
 
-The hosted MCP start tool does not expose Mo's **Mac** environment. Select
-**Mac** in Mo's composer to start a remote macOS desktop. Mo controls the full
-desktop, including workflows across apps.
+Use `momentic_mo_start_macos_session` to start a remote macOS desktop through
+hosted MCP. For a request in Mo's composer, select **Mac** there. Mo controls
+the full desktop, including workflows across apps.
 
-If your organization does not offer **Mac**, report that rather than substituting a
-web or mobile session. A build is optional. Without one, Mo starts a clean Mac.
-The environment supports effort up to high.
+If the hosted Mac tool is unavailable or the organization lacks Mac access,
+report that rather than switching tools or targets. A build is optional.
+Without one, Mo starts a clean Mac.
 
 For mobile sessions, choose an uploaded build or a configured AWS Device Farm
 target from [Configuration](configuration.md). A hosted run uses that target,

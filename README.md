@@ -4,8 +4,9 @@
 
 - `qa skills` and generic `skills add` install CLI-first `mo-qa` without MCP
   configuration.
-- The full coding-agent plugin bundles the CLI-first `mo-qa` skill, the `qa mcp`
-  bridge with saved CLI login, and local authoring servers.
+- The full coding-agent plugin bundles the CLI-first `mo-qa` skill and local
+  product MCP servers. Add `qa mcp` separately only when you need hosted Mo
+  tools.
 - Hosted-only Claude and OpenAI packages use the hosted-MCP skill and HTTP
   OAuth. ChatGPT and Claude.ai use hosted MCP directly.
 
@@ -91,10 +92,10 @@ Install the extension from the public repository:
 gemini extensions install https://github.com/momentic-ai/skills
 ```
 
-The extension loads the CLI-first Mo skill and starts `momentic-hosted` with
-`qa mcp`. See [CLI bridge](#cli-bridge) for login and upgrade choices. For local
-test authoring, configure your product's local MCP server with the
-[CLI setup](#install-skills-without-the-plugin).
+The extension loads the CLI-first Mo skill and registers the local `momentic`
+and `momentic-mobile` MCP servers. They use each product's CLI authentication.
+Configure `qa mcp` separately when you need hosted Mo tools. See
+[CLI bridge](#cli-bridge) for login and upgrade choices.
 
 ### Codex
 
@@ -124,10 +125,10 @@ and is assembled separately from this marketplace plugin.
 
 Install the Momentic plugin from this repository.
 
-The plugin bundles the repository-test skills, CLI-first `mo-qa`, the local
-`momentic` and `momentic-mobile` MCP servers, and `momentic-hosted` through the
-`qa mcp` bridge. The bridge uses the saved CLI login. Load `mo-qa` to start and
-follow sessions.
+The plugin bundles the repository-test skills, CLI-first `mo-qa`, and local
+`momentic` and `momentic-mobile` MCP servers. Local servers provide authoring,
+unauthenticated docs search, and run-history and quarantine tools that use the
+product CLI API key. Load `mo-qa` to start and follow sessions.
 
 A local server without a matching project stays connected. Its tools explain
 which product's project is missing. The unused product's local server still
@@ -146,13 +147,15 @@ custom server, pass the same `--server <bridge-server>` to `qa login` and
 `qa mcp`. See the
 [server selection reference](https://momentic.ai/docs/cli-reference/mo/commands/mcp).
 
-After upgrading from the bundled HTTP connection, choose one route:
+For hosted Mo tools, add the bridge only when you need it. Existing
+installations that already have a hosted connection can keep one of these
+routes:
 
 1. Keep the bridge. If sign-in is required, run the login steps above, then
    restart it. A remote agent such as Devin needs its own CLI login.
-2. Keep client OAuth. Disable the plugin's `momentic-hosted` bridge entry. If
-   your client cannot disable one plugin server, disable the full plugin and
-   follow
+2. Keep client OAuth. This plugin version doesn't bundle `momentic-hosted`. If
+   an older plugin installed that bridge, disable just the bridge. If your
+   client can't disable it separately, disable the older plugin and follow
    [standalone authoring and skills setup](#install-skills-without-the-plugin).
    After setup, keep exactly one Momentic hosted connection. Replace any
    `install-mcp`-generated `qa mcp` stdio entries, regardless of server name,
@@ -183,10 +186,11 @@ For other agents, configure a stdio server running `npx -y qa mcp`.
 Restart your coding agent after installation. Configure only the product you
 intend to use; the plugin includes all products.
 
-Direct HTTP OAuth authenticates only the hosted connection. Local authoring
-servers use a saved CLI login or `MOMENTIC_API_KEY`; reuse existing local
-credentials, or authenticate those tools if none are configured. The `qa mcp`
-bridge needs a saved CLI login in its runtime; see [CLI bridge](#cli-bridge).
+Direct HTTP OAuth authenticates only the hosted connection. Local run-history
+and quarantine tools use the saved product CLI API key or `MOMENTIC_API_KEY`;
+docs search is unauthenticated. Local MCPs do not start `qa mcp` or require its
+WorkOS login. Add the `qa mcp` bridge only for hosted Mo tools; see
+[CLI bridge](#cli-bridge).
 
 For Momentic web, iOS, and Android test targets and setup, see
 [test target guidance](skills/momentic-test/references/platforms.md).
@@ -197,14 +201,15 @@ For Momentic web, iOS, and Android test targets and setup, see
    `npx momentic init --yes --config-only` if there is no
    `momentic.config.yaml`. For a sample test, use the
    [web quickstart](https://momentic.ai/docs/quickstart/web).
-2. Run `npx -y qa login`, or set an API key: in Claude Code, select Momentic on
-   the Installed tab in `/plugin` and choose Configure; in other agents, provide
-   `MOMENTIC_API_KEY` to the local MCP process. After `login`, confirm
-   `npx momentic whoami` reports the intended organization.
+2. Run `npx momentic login` (web) or `npx momentic-mobile login` (mobile), or
+   set an API key: in Claude Code, select Momentic on the Installed tab in
+   `/plugin` and choose Configure; in other agents, provide `MOMENTIC_API_KEY`
+   to the local MCP process. After `login`, confirm `npx momentic whoami`
+   reports the intended organization.
 3. Check the local `momentic` server's config path and working directory, then
    call its `momentic_get_artifacts` tool and check the project artifacts.
-4. Call `momentic_search_docs` on your configured authenticated Momentic hosted
-   connection, then load `momentic-test` to write and validate your first test.
+4. Call `momentic_search_docs` on the local `momentic` server, then load
+   `momentic-test` to write and validate your first test.
 
 ### Mobile tests
 
@@ -219,8 +224,8 @@ For Momentic web, iOS, and Android test targets and setup, see
    `npx momentic-mobile whoami` reports the intended organization.
 3. Check the local `momentic-mobile` server's config path and working directory,
    then call its `momentic_get_artifacts` tool and check the project artifacts.
-4. Call `momentic_search_docs` on your configured authenticated Momentic hosted
-   connection, then load `momentic-test` to write and validate your first test.
+4. Call `momentic_search_docs` on the local `momentic-mobile` server, then load
+   `momentic-test` to write and validate your first test.
 
 ### Mo sessions
 

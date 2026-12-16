@@ -25,6 +25,6 @@ read [Reports](reports.md) when inspecting triage.
 5. Export to a new directory and compare Mo's reply and `verdicts.json` with
    the baseline. Call the fix verified only after a passing recheck of the
    original steps. A reproduced Fixed bug reopens; a completed non-reproduction
-   marks an Open bug Fixed. A blocked recheck leaves status unchanged.
+   marks an Accepted bug Fixed. A blocked recheck leaves status unchanged.
 
 Exporting a report doesn't rerun the test. Use the requested recheck to verify it.

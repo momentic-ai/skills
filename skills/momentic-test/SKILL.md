@@ -75,7 +75,8 @@ product guide and read one with `momentic_module_get` before using it.
 Modules can't contain modules. Respect declared parameters, defaults, and enums.
 In MCP step strings, inputs are JavaScript expressions, not `{{ }}` templates.
 
-Use hosted `momentic_search_docs` for current step options and configuration.
+Use `momentic_search_docs` on the selected product's local MCP server for current
+step options and configuration. Docs search is unauthenticated.
 Read [MCP setup](https://momentic.ai/docs/coding-agents/mcp-server) when the
-hosted server isn't connected. Without hosted sign-in, use
+local product server isn't connected. Without local MCP, use
 https://momentic.ai/docs/llms.txt.

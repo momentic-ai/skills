@@ -34,7 +34,7 @@ Controlled Folder Access may be on.
 
 ## Triage findings
 
-For a whole-report review, review every Needs review or Open finding, including
+For a whole-report review, review every Needs review or Accepted finding, including
 ones you didn't pull. For a selected-finding fix, keep to that finding.
 Verify each in-scope finding against the code and available evidence. If
 evidence or intended behavior is unclear, leave its status unchanged and report
@@ -45,6 +45,21 @@ evidence-supported status. Keep status unchanged for
 explicit read-only or no-report requests or when evidence is unclear. Don't
 dismiss a finding just to clear the report. Leave unrelated findings unchanged.
 Use its ID or exact name for CLI commands.
+
+For findings across an organization, open the `reviewUrl` links from search
+to review the evidence. Pass the UUIDs from search, not the single-session
+`bug_` IDs, to bulk triage:
+
+```bash
+qa bugs search "checkout" --status needs-review
+qa bugs triage accept <finding-id> <finding-id>
+```
+
+`qa bugs triage` saves the decision immediately. Pass only the IDs you intend
+to change. For read-only review, use `qa bugs search`. Use `cannot-reproduce`
+after a failed reproduction or `fix` after landing a fix. Bulk triage does not
+retest findings. To have Mo retest them in their original sessions, run
+`qa bugs retest <finding-id> <finding-id>`.
 
 Before using `--agent-observation`, check the installed command's help, such as
 `qa bugs accept --help`. If the flag is not listed, omit it. Do not retry the
@@ -62,7 +77,7 @@ qa bugs review <session-id> <bug-id> --agent-observation "<brief value note>"
 After you land a fix, run `qa bugs fix <session-id> <bug-id>`; include PR/commit
 links when available. Fixed records a landed fix, not a passing retest. For a
 confirmed bug you file or defer, run `qa bugs accept <session-id> <bug-id>` to
-record Accepted/Open. When the finding's value is known, optionally share your
+mark it Accepted. When the finding's value is known, optionally share your
 own brief, evidence-grounded value note with Momentic using `--agent-observation`
 on that same command; omit it when unknown. Do not quote or summarize user text, or
 include code, logs, identifiers, secrets, or other private details. For example,

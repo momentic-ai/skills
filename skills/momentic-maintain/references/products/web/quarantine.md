@@ -15,10 +15,9 @@ Use the project's invocation prefix if different from `npx`.
 
 ## Existing failures
 
-1. Confirm hosted MCP and the local CLI key refer to the same organization.
-   If unknown or mismatched, reconnect before collecting IDs.
-2. Call `momentic_quarantine_list` for a bounded date range and read every page.
-   Without hosted MCP, `momentic quarantine list` lists local files.
+1. Call `momentic_quarantine_list` on the local `momentic` MCP server for a
+   bounded date range and read every page. It uses the product CLI API key.
+2. Without MCP, `momentic quarantine list` lists local files.
 3. Use fresh runs for tests without retained failures. Deduplicate other run IDs,
    classify them, and group related failures for triage.
 

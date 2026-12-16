@@ -30,10 +30,6 @@
     "momentic-mobile": {
       "command": "npx",
       "args": ["-y", "momentic-mobile", "mcp"]
-    },
-    "momentic-hosted": {
-      "command": "npx",
-      "args": ["-y", "qa", "mcp"]
     }
   }
 }

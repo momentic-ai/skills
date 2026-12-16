@@ -14,10 +14,6 @@
         "ANDROID_SDK_ROOT",
         "JAVA_HOME"
       ]
-    },
-    "momentic-hosted": {
-      "command": "npx",
-      "args": ["-y", "qa", "mcp"]
     }
   }
 }

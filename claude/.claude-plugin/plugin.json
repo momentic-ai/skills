@@ -1,7 +1,7 @@
 {
   "name": "momentic",
   "displayName": "Momentic",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Bug bash web and mobile apps with Mo and review findings through Momentic's hosted MCP server.",
   "author": {
     "name": "Momentic",
@@ -9,6 +9,8 @@
   },
   "homepage": "https://momentic.ai/developers",
   "repository": "https://github.com/momentic-ai/skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://momentic.ai/docs/mo/chatgpt-and-claude",
   "privacyPolicyUrl": "https://momentic.ai/legal/privacy",
   "termsOfServiceUrl": "https://momentic.ai/legal/tos",
   "supportUrl": "https://momentic.ai/docs/account/help",

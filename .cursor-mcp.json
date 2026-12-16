@@ -9,10 +9,6 @@
       "command": "npx",
       "args": ["-y", "momentic-mobile", "mcp"],
       "env": { "MOMENTIC_API_KEY": "${env:MOMENTIC_API_KEY}" }
-    },
-    "momentic-hosted": {
-      "command": "npx",
-      "args": ["-y", "qa", "mcp"]
     }
   }
 }
